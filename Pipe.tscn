@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c4h8v2jch2qv1"]
+
+[ext_resource type="Texture2D" uid="uid://cac8km0bfbaw2" path="res://Icicle.png" id="1_1adrp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ofgj"]
+size = Vector2(100, 775)
+
+[node name="Pipe" type="Node2D" unique_id=1036637794]
+metadata/scored = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=926898369]
+position = Vector2(0, -650)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=524034970]
+texture_filter = 1
+scale = Vector2(4, 6.5)
+texture = ExtResource("1_1adrp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1776194546]
+position = Vector2(0, -25)
+shape = SubResource("RectangleShape2D_6ofgj")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=2023389062]
+position = Vector2(0, 650)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=739149084]
+texture_filter = 1
+rotation = 3.1415927
+scale = Vector2(4, 6.5)
+texture = ExtResource("1_1adrp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=2119560886]
+position = Vector2(0, 25)
+shape = SubResource("RectangleShape2D_6ofgj")

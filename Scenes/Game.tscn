@@ -1,3 +1,110 @@
 [gd_scene format=3 uid="uid://8kr4ec1q0s31"]
 
+[ext_resource type="Script" uid="uid://qjbakqioiq6v" path="res://Scripts/Player.gd" id="1_gl6un"]
+[ext_resource type="Texture2D" uid="uid://cwehfcblje5k5" path="res://Sled.png" id="2_j5yw3"]
+[ext_resource type="Texture2D" uid="uid://dupmnh3nt436m" path="res://Background1.png" id="3_j5yw3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pkmwl"]
+size = Vector2(100, 100)
+
 [node name="Node2D" type="Node2D" unique_id=2094247580]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1161926844]
+position = Vector2(0, 560)
+motion_mode = 1
+script = ExtResource("1_gl6un")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=2063413940]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("2_j5yw3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=626184571]
+shape = SubResource("RectangleShape2D_pkmwl")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1272016997]
+offset = Vector2(300, 0)
+limit_top = 0
+limit_bottom = 1080
+
+[node name="UI" type="CanvasLayer" parent="Player" unique_id=1749612949]
+
+[node name="Score" type="Label" parent="Player/UI" unique_id=1234443813]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -375.0
+offset_right = 375.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "Score: "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOver" type="ColorRect" parent="Player/UI" unique_id=1762362859]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 0.49019608)
+
+[node name="Label" type="Label" parent="Player/UI/GameOver" unique_id=2124269146]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -175.0
+offset_right = 500.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 150
+text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Player/UI/GameOver" unique_id=271238592]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -849.0
+offset_top = 210.0
+offset_right = 849.0
+offset_bottom = 360.00024
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 75
+text = "Press Space or Left Mouse Button to play again"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PipeHolder" type="Node2D" parent="." unique_id=1838330356]
+
+[node name="Background" type="Control" parent="." unique_id=791469291]
+z_index = -100
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Texture1" type="TextureRect" parent="Background" unique_id=84624094]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_j5yw3")
+stretch_mode = 4
+
+[node name="Texture2" type="TextureRect" parent="Background" unique_id=231024072]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1920.0
+offset_right = 3840.0
+offset_bottom = 1080.0
+texture = ExtResource("3_j5yw3")
+stretch_mode = 4
